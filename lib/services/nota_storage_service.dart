@@ -57,16 +57,24 @@ class NotaStorageService {
 
   }
 
-  //  Recuperar a nota. Retorna String, mesmo se não existir valor.
-  Future<String> buscarNota() async {
-    //String? significa que podemos ter retorno com String null
-    final String? nota = await _perfs.getString(chaveNota);
-    // ?? usamos o texto vazio caso a nota seja null.
-    return nota ?? '';
+  // UPDATE: recebe a nota com o mesmo id e os novos texto.
+  Future<void> atualizarNota(Nota notaAtualizada) async {
+    final notas = await listarNotas(); // recuperar os registros
+    // indexwhere procura a posição cujo o id correspondete ao informado
+    final indice = notas.indexWhere((nota) => nota.id == notaAtualizada.id);
+    // state error informa que não é possivel editar nota inexistente
+    if (indice == -1) {
+      throw StateError('Nota não encontrada');
+    }
+    // substitui apenas a nota localizada, mantendo a ordem das demais
+    notas[indice] = notaAtualizada; //grava a alteração no dispositivo
+    await salvarLista(notas);
   }
-
-  // exclui somente o valor salvo na chave nota.
-  Future<void> apagarNota() async {
-    await _perfs.remove(chaveNota);
+  //  Delete: recebe o id da nota a ser excluida e remove do dispositivo
+  Future<void> excluirNota(String id) async {
+    final notas = await listarNotas();
+    // removeWhere remove todos os elementos que atendem a condição
+    notas.removeWhere((nota) => nota.id == id);
+    await salvarLista(notas);
   }
 }
