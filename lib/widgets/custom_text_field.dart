@@ -14,10 +14,10 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Textfiel desenha um campo editaval na interface
+    // TextField desenha um campo editável na interface
     return TextField(
-      controller: controller, // conectat com o campo controller
-      maxLines: maxlines, // aplica a quantidade de lnha
+      controller: controller, // conecta com o campo controller
+      maxLines: maxlines, // aplica a quantidade de linhas
       decoration: InputDecoration(
         labelText: label, // mostra o nome do campo
         border: const OutlineInputBorder(), // Bordas Visíveis

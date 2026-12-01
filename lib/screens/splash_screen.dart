@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gerenciador_notas/screens/home_screen.dart';
 
-// StatefulWidget: a tela precisa executar ações no sei ciclo de vida
+// StatefulWidget: a tela precisa executar ações no seu ciclo de vida
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -12,18 +12,18 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
-    //initState() roda uma vez, quando o está é criado
+    //initState() roda uma vez, quando o estado é criado
     super.initState(); // mantém a inicialização da classe pai.
     abrirHome(); // Inicia a espera e a troca de tela
   }
 
-  // Future<void> : aperação assíncrona que não retorna valor
+  // Future<void> : operação assíncrona que não retorna valor
   Future<void> abrirHome() async {
     // aguarda 2 segundos sem travar a interface
     await Future.delayed(const Duration(seconds: 2));
 
     // mounted é false se esta tela já foi removida da arvore.
-    // Não podemos user context para navegar depois disso.
+    // Não podemos usar context para navegar depois disso.
     if (!mounted) return;
 
     Navigator.pushReplacement(
